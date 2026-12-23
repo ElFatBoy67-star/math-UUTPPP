@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101613">
+    <meta name="description" content="Drive, tune, and customize trucks in an original open-world sandbox.">
+    <title>Open Road: Truck Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="game.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Open Road home">
+          <span class="brand-mark" aria-hidden="true">OR</span>
+          <span><strong>OPEN ROAD</strong><small>TRUCK LAB</small></span>
+        </a>
+        <div class="world-status"><span class="live-dot"></span> FREE ROAM <span class="status-divider">/</span> NO LIMITS</div>
+        <button class="icon-button" id="help-button" type="button" aria-label="Show controls">?</button>
+      </header>
+
+      <section class="play-area" aria-label="Truck driving game">
+        <div class="game-frame">
+          <canvas id="game" aria-label="Game world. Use WASD or the arrow keys to drive."></canvas>
+          <div class="world-overlay">
+            <div class="location">
+              <span class="eyebrow">CURRENT AREA</span>
+              <strong>CEDAR FLATS</strong>
+            </div>
+            <div class="speedometer" aria-live="polite">
+              <strong><span id="speed">0</span><small> MPH</small></strong>
+              <span class="gear" id="gear">PARK</span>
+            </div>
+            <div class="coordinate" id="coordinates">X 0000 · Y 0000</div>
+            <div class="spawn-toast" id="spawn-toast" role="status" aria-live="polite"></div>
+          </div>
+          <div class="drive-hint" id="drive-hint">
+            <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>TO DRIVE</span>
+            <span class="hint-divider"></span><kbd>SPACE</kbd><span>HANDBRAKE</span>
+          </div>
+        </div>
+
+        <aside class="lab-panel" aria-label="Truck Lab customization menu">
+          <div class="panel-heading">
+            <div><span class="eyebrow">YOUR GARAGE</span><h1>Truck Lab</h1></div>
+            <span class="tune-tag">TUNE MENU</span>
+          </div>
+
+          <section class="vehicle-card" aria-live="polite">
+            <div class="truck-icon" aria-hidden="true"><span></span></div>
+            <div class="vehicle-info">
+              <span class="eyebrow">ACTIVE VEHICLE</span>
+              <strong id="vehicle-name">Trail Pickup</strong>
+              <small id="vehicle-subtitle">GMT-800-inspired · 4×4</small>
+            </div>
+          </section>
+
+          <label class="field-label" for="vehicle-select">CHOOSE A MODEL</label>
+          <select id="vehicle-select" aria-label="Choose a vehicle model">
+            <option value="trail">Trail Pickup · Starter</option>
+            <option value="utility">Utility SUV</option>
+            <option value="rally">Rally Truck</option>
+            <option value="delivery">Delivery Van</option>
+          </select>
+          <button class="spawn-button" id="spawn-button" type="button">
+            <span aria-hidden="true">↘</span> DROP VEHICLE
+          </button>
+
+          <div class="section-rule"></div>
+          <div class="section-title"><span>BUILD &amp; TUNE</span><span class="edit-label">LIVE MODS</span></div>
+
+          <label class="field-label color-label" for="paint-select">PAINT COLOR <span id="paint-name">MOSS GREEN</span></label>
+          <div class="paint-row">
+            <select id="paint-select" aria-label="Paint color">
+              <option value="#668c70">Moss Green</option>
+              <option value="#d56b42">Canyon Orange</option>
+              <option value="#5681a7">Storm Blue</option>
+              <option value="#d7d0bc">Desert Sand</option>
+              <option value="#bd4f54">Signal Red</option>
+              <option value="#343a42">Graphite</option>
+            </select>
+            <span class="paint-swatch" id="paint-swatch" aria-hidden="true"></span>
+          </div>
+
+          <label class="field-label color-label" for="wheel-select">WHEEL SETUP</label>
+          <select id="wheel-select" aria-label="Wheel setup">
+            <option value="alloy">Trail Alloy</option>
+            <option value="steel">Steelies</option>
+            <option value="offroad">Off-road</option>
+          </select>
+
+          <div class="slider-block">
+            <label class="field-label" for="lift-slider">RIDE HEIGHT <output id="lift-value">Stock</output></label>
+            <input id="lift-slider" type="range" min="0" max="100" value="25">
+            <div class="range-labels"><span>LOW</span><span>HIGH</span></div>
+          </div>
+
+          <div class="slider-block">
+            <label class="field-label" for="tune-slider">ENGINE TUNE <output id="tune-value">Street</output></label>
+            <input id="tune-slider" type="range" min="0" max="100" value="45">
+            <div class="range-labels"><span>CRUISE</span><span>SPORT</span></div>
+          </div>
+
+          <div class="garage-note"><span class="note-icon">✦</span><span>Pick a model to drop it into the world. Your build changes apply instantly.</span></div>
+          <div class="panel-footer"><span><i></i> SANDBOX SESSION</span><span>AUTOSAVED</span></div>
+        </aside>
+      </section>
+
+      <footer class="bottom-bar">
+        <span>OPEN ROAD <b>·</b> BUILD 01</span>
+        <span>MADE FOR THE OPEN ROAD</span>
+        <span>DESKTOP <b>·</b> KEYBOARD READY</span>
+      </footer>
+    </main>
+    <dialog id="help-dialog">
+      <button class="dialog-close" id="close-help" type="button" aria-label="Close">×</button>
+      <span class="eyebrow">QUICK START</span>
+      <h2>Take the long way.</h2>
+      <p>Drive anywhere around Cedar Flats, then make the truck yours in the Truck Lab.</p>
+      <div class="key-guide">
+        <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><b>Drive and steer</b></div>
+        <div><span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span><b>Alternate driving controls</b></div>
+        <div><span><kbd>SPACE</kbd></span><b>Handbrake</b></div>
+      </div>
+      <button class="spawn-button" id="start-driving" type="button">LET'S ROLL</button>
+    </dialog>
+  </body>
+</html>
